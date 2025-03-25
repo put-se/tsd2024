@@ -19,8 +19,7 @@ namespace GoldSavings.App.Services
 
         public double GetAveragePrice()
         {
-            if (!_goldPrices.Any())
-            {
+            if (!_goldPrices.Any()) {
                 Console.WriteLine("Warning: No gold prices available to calculate average.");
                 return 0;
             }
@@ -99,18 +98,27 @@ namespace GoldSavings.App.Services
                 .ToDictionary(g => g.Key, g => g.Average(p => p.Price));
         }
 
-        public (DateTime BuyDate, double BuyPrice, DateTime SellDate, double SellPrice, double Profit, double ROI) GetBestTimeToBuyAndSellGold()
+        public (DateTime BuyDate, double BuyPrice, DateTime SellDate, double SellPrice, double Profit, double ROI) GetBestTimeToBuyAndSellGold(int? startYear = null, int? endYear = null)
         {
-            if (!_goldPrices.Any())
+            var pricesToAnalyze = _goldPrices;
+            if (startYear.HasValue || endYear.HasValue)
+            {
+                pricesToAnalyze = _goldPrices
+                    .Where(p => (!startYear.HasValue || p.Date.Year >= startYear.Value) &&
+                            (!endYear.HasValue || p.Date.Year <= endYear.Value))
+                    .ToList();
+            }
+
+            if (!pricesToAnalyze.Any())
             {
                 Console.WriteLine("Error: No gold prices available for investment analysis.");
                 return (DateTime.MinValue, 0, DateTime.MinValue, 0, 0, 0);
             }
 
-            var bestBuy = _goldPrices.OrderBy(p => p.Price).FirstOrDefault();
-            var bestSell = _goldPrices.Where(p => p.Date > bestBuy.Date)
-                                      .OrderByDescending(p => p.Price)
-                                      .FirstOrDefault();
+            var bestBuy = pricesToAnalyze.OrderBy(p => p.Price).FirstOrDefault();
+            var bestSell = pricesToAnalyze.Where(p => p.Date > bestBuy.Date)
+                                        .OrderByDescending(p => p.Price)
+                                        .FirstOrDefault();
 
             if (bestBuy == null || bestSell == null || bestBuy.Date >= bestSell.Date)
             {

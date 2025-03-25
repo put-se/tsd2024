@@ -1,4 +1,4 @@
-﻿using GoldSavings.App.Model;
+﻿﻿using GoldSavings.App.Model;
 using GoldSavings.App.Client;
 using GoldSavings.App.Services;
 namespace GoldSavings.App;
@@ -64,7 +64,7 @@ class Program
 
         var profitableDays = analysisService.GetProfitabilitySinceJanuary2020();
         var secondTenDates = analysisService.GetSecondTenPriceRankingDates();
-        var bestTrade = analysisService.GetBestTimeToBuyAndSellGold();
+        var bestTrade = analysisService.GetBestTimeToBuyAndSellGold(2020, 2024);
         var avgPrices = analysisService.GetAverageGoldPrices(allPrices.Select(g => g.Date.Year).Distinct().ToArray());
 
 
