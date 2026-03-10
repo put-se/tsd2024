@@ -1,17 +1,47 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Text.RegularExpressions;
-
-
 public class RobotOnMoon
 {
     public string isSafeCommand(string[] board, string S)
     {
-        return default(string);
+        int rows = board.Length;
+        int cols = board[0].Length;
+        int r = 0, c = 0;
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                if (board[i][j] == 'S')
+                {
+                    r = i;
+                    c = j;
+                    break;
+                }
+            }
+        }
+
+        foreach (char cmd in S)
+        {
+            int nr = r;
+            int nc = c;
+
+            if (cmd == 'U') nr--;
+            else if (cmd == 'D') nr++;
+            else if (cmd == 'L') nc--;
+            else if (cmd == 'R') nc++;
+
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols)
+            {
+                return "Dead";
+            }
+
+            if (board[nr][nc] != '#')
+            {
+                r = nr;
+                c = nc;
+            }
+        }
+
+        return "Alive";
     }
 
     #region Testing code

@@ -1,17 +1,19 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Text;
-using System.Text.RegularExpressions;
-
-
 public class Ameba
 {
 	public int simulate(int[] X, int A)
 	{
-	    return default(int);
-	}
+        int currentSize = A;
+
+        foreach (int gelSize in X)
+        {
+            if (gelSize == currentSize)
+            {
+                currentSize *= 2;
+            }
+        }
+
+        return currentSize;
+    }
 
 	#region Testing code
 	[STAThread]
