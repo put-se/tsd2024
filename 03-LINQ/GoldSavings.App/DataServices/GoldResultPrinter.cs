@@ -14,7 +14,6 @@ namespace GoldSavings.App.Services
                 Console.WriteLine($"{price.Date:yyyy-MM-dd} - {price.Price} PLN");
             }
         }
-
         public static void PrintSingleValue<T>(T value, string title)
         {
             Console.WriteLine($"\n{title}: {value}");
